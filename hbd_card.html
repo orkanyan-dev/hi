@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lnwZa_32+1🎂</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(255, 107, 139, 0.18);
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      color: #ff5c8a;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    input {
+      width: 85%;
+      padding: 12px 16px;
+      margin-top: 12px;
+      border: 2px solid #ffd6e0;
+      border-radius: 14px;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #ff6b8b;
+    }
+    button {
+      background-color: #ff6b8b;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+    button:hover {
+      background-color: #ff4d73;
+      transform: scale(1.03);
+    }
+    .error {
+      color: #e63946;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .wish-box {
+      background-color: #fff8fa;
+      border: 1px dashed #ffb3c6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+      color: #444;
+      line-height: 1.8;
+    }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      z-index: 999;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+      background: white;
+      padding: 16px;
+      border-radius: 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .modal-content img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+    .close-btn {
+      background-color: #ffd6e0;
+      color: #ff4d73;
+      margin-top: 14px;
+      padding: 8px 24px;
+      font-size: 14px;
+    }
+    .close-btn:hover {
+      background-color: #ffb3c6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- หน้า 1: ใส่ชื่อ -->
+  <div id="step1" class="card">
+    <h1>🎁 มีการ์ดมาส่งจากคนน่ารัก!</h1>
+    <p>วันนี้เป็นวันเกิดใครเอ่ยย</p>
+    <input type="text" id="nameInput" placeholder="พิมพ์ชื่อตรงนี้...">
+    <br>
+    <button onclick="goToStep2()">GoGo ✨</button>
+    <div id="error1" class="error"></div>
+  </div>
+
+  <!-- หน้า 2: ทักทาย + ใส่รหัสผ่านวันเกิด -->
+  <div id="step2" class="card hidden">
+    <h1 id="greetingText">🎂 มาใส่รหัสให้ถูกสิ้!</h1>
+    <p>ใส่รหัสผ่านเพื่อปลดล็อกคำอวยพรที่ชมพู่คนสวยได็ทำไว้ให้หน่อยเร้วววว<br><small style="color:#999;">( วว/ดด/ปปปป)</small></p>
+    <input type="text" id="passInput" placeholder="เช่น 01/01/2000">
+    <br>
+    <button onclick="checkPassword()">ปลดล็อก 🔓</button>
+    <div id="error2" class="error"></div>
+  </div>
+
+  <!-- หน้า 3: คำอวยพร -->
+  <div id="step3" class="card hidden">
+    <h1>🎉 Happy Birthday!</h1>
+    <div class="wish-box">
+      <p id="finalWish">
+        สุขสันต์วันเกิดนะ <strong id="wishName" style="color:#ff5c8a;"></strong>! ขอให้ปีนี้เป็นปีที่ใจดีกับ <span id="wishName2" style="color:#ff5c8a;"></span> มากๆจ้า
+        แก่ขึ้นอีกปีแล้วววโห่พี่เลขเบิ้ลเลยอะแก่ๆๆๆๆ เออนั่นแหละไม่รุ้จะอวยพรรอะไรละ  พอดีพุดมะค่อยเก่ง เออๆๆขอให้พี่เฮงๆรวยๆดีกว่ายิ่งรวยยิ่งดีจะได้มีเงินมาเปย์หนูเยอะๆนะจ้ะ
+      </p>
+    </div>
+    <button onclick="openPhoto()">กดตรงนี้มีของขวัญให้ดู 📸</button>
+  </div>
+
+  <!-- Pop-up แสดงรูปภาพ -->
+  <div id="photoModal" class="modal-overlay hidden" onclick="closePhoto(event)">
+    <div class="modal-content">
+      <img id="giftPhoto" src="http://topicstock.pantip.com/chalermthai/topicstock/2012/08/A12558396/A12558396-0.jpg" alt="รูปวันเกิดสุดน่ารัก" onerror="handlePhotoError()">
+      <p style="margin: 10px 0 0; font-size: 14px; color: #ff5c8a;">34567767584487366257687906050453 </p>
+      <button class="close-btn" onclick="forceClosePhoto()">ปิดรูป</button>
+    </div>
+  </div>
+
+  <script>
+    let userName = "";
+
+    function goToStep2() {
+      const input = document.getElementById("nameInput").value.trim();
+      const error1 = document.getElementById("error1");
+
+      if (input === "") {
+        error1.textContent = "อย่าลืมพิมพ์ชื่อฮ่วย ";
+        return;
+      }
+
+      userName = input;
+      document.getElementById("greetingText").textContent = "🎂 สุขสันต์วันเกิดนะ " + userName + "!";
+      document.getElementById("wishName").textContent = userName;
+      document.getElementById("wishName2").textContent = userName;
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function checkPassword() {
+      const pass = document.getElementById("passInput").value.trim();
+      const error2 = document.getElementById("error2");
+
+      if (pass === "27/12/1993") {
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("step3").classList.remove("hidden");
+      } else {
+        error2.textContent = "โอ้ยยยวันเกิดตัวเองยังจะใส่ผิดอีก";
+      }
+    }
+
+    function openPhoto() {
+      document.getElementById("photoModal").classList.remove("hidden");
+    }
+
+    function closePhoto(event) {
+      if (event.target.id === "photoModal") {
+        document.getElementById("photoModal").classList.add("hidden");
+      }
+    }
+
+    function forceClosePhoto() {
+      document.getElementById("photoModal").classList.add("hidden");
+    }
+
+    function handlePhotoError() {
+      const img = document.getElementById("giftPhoto");
+      if (!img.dataset.fallbackTried) {
+        img.dataset.fallbackTried = "true";
+        img.src = "photo.jpg";
+      }
+    }
+  </script>
+
+</body>
+</html>
